@@ -1,9 +1,24 @@
+
+// TO detect the button press
 for(var i=0;i<document.querySelectorAll(".drum").length;i++){
     document.querySelectorAll(".drum")[i].addEventListener("click", function (){
-        // alert("I got clicked");
 
         var buttonInnerHTML = this.innerHTML;
-        switch(buttonInnerHTML){
+
+        makeSound(buttonInnerHTML);
+    });
+}
+
+// Detecting keyboard press.
+document.addEventListener("keydown",function(event){
+
+    makeSound(event.key);
+});
+
+
+function makeSound(key){
+
+    switch(key){
             case "w":
                 var tom1 = new Audio("./sounds/tom-1.mp3");
                 tom1.play();
@@ -33,13 +48,8 @@ for(var i=0;i<document.querySelectorAll(".drum").length;i++){
                 kick.play();
         }
 
-    });
 }
 
-
-
-    // var audio = new Audio("./sounds/tom-1.mp3");
-    //     audio.play();
 
 
 
